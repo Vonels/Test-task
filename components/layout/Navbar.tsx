@@ -1,9 +1,24 @@
-import Link from "next/link";
+"use client";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+
+import { supabase } from "@/lib/supabase/client";
+import { useAuth } from "@/components/providers/AuthProvider";
 import { Button } from "@/components/ui/button";
 import Container from "./Container";
 
 export default function Navbar() {
+  const router = useRouter();
+
+  const { user } = useAuth();
+
+  async function logout() {
+    await supabase.auth.signOut();
+
+    router.push("/");
+  }
+
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-black/30 backdrop-blur-xl">
       <Container>
@@ -34,13 +49,25 @@ export default function Navbar() {
           {/* Actions */}
 
           <div className="flex items-center gap-3">
-            <Button variant="ghost" asChild>
-              <Link href="/login">Login</Link>
-            </Button>
+            {user ? (
+              <>
+                <Button variant="ghost" asChild>
+                  <Link href="/dashboard">Profile</Link>
+                </Button>
 
-            <Button asChild>
-              <Link href="/register">Get Started</Link>
-            </Button>
+                <Button onClick={logout}>Logout</Button>
+              </>
+            ) : (
+              <>
+                <Button variant="ghost" asChild>
+                  <Link href="/login">Login</Link>
+                </Button>
+
+                <Button asChild>
+                  <Link href="/register">Get Started</Link>
+                </Button>
+              </>
+            )}
           </div>
         </nav>
       </Container>
