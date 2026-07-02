@@ -1,4 +1,5 @@
 import Link from "next/link";
+
 import { Button } from "@/components/ui/button";
 import Container from "./Container";
 
@@ -7,13 +8,17 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-white/10 bg-black/30 backdrop-blur-xl">
       <Container>
         <nav className="flex h-16 items-center justify-between">
+          {/* Logo */}
+
           <Link href="/" className="flex items-center gap-2 text-xl font-bold">
             <div className="h-3 w-3 rounded-full bg-blue-500" />
             AI Email
           </Link>
 
+          {/* Navigation */}
+
           <div className="hidden items-center gap-8 text-sm text-zinc-300 md:flex">
-            <Link href="#features" className="transition hover:text-white">
+            <Link href="/#features" className="transition hover:text-white">
               Features
             </Link>
 
@@ -21,10 +26,12 @@ export default function Navbar() {
               Pricing
             </Link>
 
-            <Link href="#faq" className="transition hover:text-white">
+            <Link href="/#faq" className="transition hover:text-white">
               FAQ
             </Link>
           </div>
+
+          {/* Actions */}
 
           <div className="flex items-center gap-3">
             <Button variant="ghost" asChild>

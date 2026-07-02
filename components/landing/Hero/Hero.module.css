@@ -1,0 +1,235 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 8rem 0;
+}
+
+.glow {
+  position: absolute;
+  left: 50%;
+  top: -180px;
+  width: 700px;
+  height: 700px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(37, 99, 235, 0.25) 0%,
+    transparent 70%
+  );
+
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+.wrapper {
+  display: grid;
+  align-items: center;
+  gap: 5rem;
+}
+
+@media (min-width: 1024px) {
+  .wrapper {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.08);
+  color: #60a5fa;
+  font-size: 0.875rem;
+}
+
+.title {
+  font-size: clamp(3rem, 8vw, 5rem);
+  line-height: 1.05;
+  font-weight: 800;
+}
+
+.title span {
+  color: #3b82f6;
+}
+
+.description {
+  margin-top: 2rem;
+  max-width: 560px;
+  color: #a1a1aa;
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  margin-top: 2.5rem;
+}
+
+.primaryButton {
+  padding-inline: 2rem;
+}
+
+.secondaryButton {
+  padding-inline: 2rem;
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  transition: all 0.3s ease;
+}
+
+.secondaryButton:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+
+  box-shadow: 0 12px 35px rgba(37, 99, 235, 0.35);
+}
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  color: #a1a1aa;
+  font-size: 0.875rem;
+}
+
+.previewCard {
+  position: relative;
+  overflow: hidden;
+
+  padding: 2rem;
+
+  border-radius: 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  background: linear-gradient(
+    180deg,
+    rgba(24, 24, 27, 0.92),
+    rgba(16, 16, 20, 0.96)
+  );
+
+  backdrop-filter: blur(22px);
+
+  box-shadow: 0 25px 70px rgba(37, 99, 235, 0.15);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.previewCard::before {
+  content: "";
+  position: absolute;
+  top: -160px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.22), transparent 70%);
+  filter: blur(55px);
+  pointer-events: none;
+}
+
+.previewCard:hover {
+  transform: translateY(-8px);
+
+  border-color: rgba(59, 130, 246, 0.22);
+
+  box-shadow: 0 35px 90px rgba(37, 99, 235, 0.22);
+}
+
+.previewContent {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.label {
+  margin-bottom: 0.65rem;
+
+  color: #71717a;
+
+  font-size: 0.82rem;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.08em;
+}
+
+.row {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 16px;
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: #1d1d22;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e4e4e7;
+
+  transition: 0.25s;
+}
+
+.input:hover {
+  border-color: rgba(59, 130, 246, 0.28);
+}
+
+.input:focus-within {
+  border-color: #2563eb;
+
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.generateButton {
+  height: 54px;
+
+  border-radius: 14px;
+
+  font-size: 0.95rem;
+
+  font-weight: 600;
+}
+
+.email {
+  padding: 22px;
+
+  border-radius: 16px;
+
+  background: #1d1d22;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  color: #d4d4d8;
+
+  line-height: 1.9;
+
+  min-height: 190px;
+}
