@@ -31,7 +31,7 @@ export default function CTA() {
                 <Link href="/register">Get Started</Link>
               </Button>
 
-              <Button variant="outline" size="lg" asChild>
+              <Button className={styles.outline} size="lg" asChild>
                 <Link href="/pricing">View Pricing</Link>
               </Button>
             </div>

@@ -87,7 +87,7 @@
   color: #fff;
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.12);
-
+  background-color: #2563eb;
   transition: all 0.3s ease;
 }
 
