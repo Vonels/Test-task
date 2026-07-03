@@ -5,12 +5,12 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { supabase } from "@/lib/supabase/client";
-
+import { Eye, EyeOff } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-
+import { toast } from "sonner";
 import styles from "./Auth.module.css";
 
 interface AuthFormProps {
@@ -19,7 +19,7 @@ interface AuthFormProps {
 
 export default function AuthForm({ type }: AuthFormProps) {
   const router = useRouter();
-
+  const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -39,7 +39,10 @@ export default function AuthForm({ type }: AuthFormProps) {
 
         if (error) throw error;
 
-        alert("Account created successfully!");
+        toast.success("Account created!", {
+          description: "You can now sign in to your account.",
+        });
+
         router.push("/login");
       }
 
@@ -51,11 +54,19 @@ export default function AuthForm({ type }: AuthFormProps) {
 
         if (error) throw error;
 
+        toast.success("Welcome back!", {
+          description: "Successfully logged in.",
+        });
+
         router.push("/dashboard");
       }
     } catch (error) {
       if (error instanceof Error) {
-        alert(error.message);
+        toast.error("Authentication failed", {
+          description: error.message,
+        });
+      } else {
+        toast.error("Something went wrong");
       }
     } finally {
       setLoading(false);
@@ -86,15 +97,21 @@ export default function AuthForm({ type }: AuthFormProps) {
           />
         </div>
 
-        <div className={styles.field}>
-          <Label>Password</Label>
-
+        <div className={styles.passwordField}>
           <Input
-            type="password"
-            placeholder="********"
+            type={showPassword ? "text" : "password"}
+            placeholder="••••••••"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
+
+          <button
+            type="button"
+            className={styles.eyeButton}
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+          </button>
         </div>
 
         <Button type="submit" className={styles.submit} disabled={loading}>

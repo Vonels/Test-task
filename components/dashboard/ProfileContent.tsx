@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { User, Mail, Calendar, CreditCard } from "lucide-react";
-
+import { useAuth } from "@/components/providers/AuthProvider";
 import { Card } from "@/components/ui/card";
 import { supabase } from "@/lib/supabase/client";
 
@@ -15,6 +15,7 @@ interface ProfileData {
 
 export default function ProfileContent() {
   const [profile, setProfile] = useState<ProfileData | null>(null);
+  const { plan } = useAuth();
 
   useEffect(() => {
     async function loadProfile() {
@@ -56,7 +57,7 @@ export default function ProfileContent() {
           <CreditCard size={18} />
           <div>
             <span>Current Plan</span>
-            <strong>Free</strong>
+            <strong>{plan}</strong>
           </div>
         </div>
 

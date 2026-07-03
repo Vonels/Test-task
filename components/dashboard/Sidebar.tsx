@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-
 import {
   LayoutDashboard,
   User,
@@ -13,7 +12,6 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/lib/supabase/client";
-
 import styles from "./Dashboard.module.css";
 
 interface DashboardSidebarProps {
@@ -67,13 +65,13 @@ export default function DashboardSidebar({
             <CreditCard size={18} />
             Pricing
           </Link>
+
+          <Button variant="outline" className={styles.logout} onClick={logout}>
+            <LogOut size={18} />
+            Logout
+          </Button>
         </nav>
       </div>
-
-      <Button variant="outline" className={styles.logout} onClick={logout}>
-        <LogOut size={18} />
-        Logout
-      </Button>
     </aside>
   );
 }

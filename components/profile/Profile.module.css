@@ -1,20 +1,12 @@
 .card {
   width: 100%;
   max-width: 700px;
-
   margin: 0 auto;
-
   padding: 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
 
-  border-radius: 24px;
-
-  border: 1px solid rgba(255, 255, 255, 0.08);
-
-  background: linear-gradient(
-    180deg,
-    rgba(24, 24, 27, 0.98),
-    rgba(16, 16, 20, 0.98)
-  );
+  background: linear-gradient(180deg, var(--secondary), var(--surface));
 
   box-shadow: 0 25px 70px rgba(37, 99, 235, 0.12);
 }
@@ -23,83 +15,62 @@
   display: flex;
   align-items: center;
   justify-content: center;
-
   width: 90px;
   height: 90px;
-
   margin: 0 auto 24px;
-
-  border-radius: 50%;
-
-  background: rgba(59, 130, 246, 0.12);
-
-  color: #60a5fa;
-
   border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--primary);
 }
 
 .card h2 {
+  color: var(--foreground);
   text-align: center;
-
   font-size: 2rem;
-
   font-weight: 700;
 }
 
 .subtitle {
   margin-top: 10px;
-
+  color: var(--muted-foreground);
   text-align: center;
-
-  color: #a1a1aa;
 }
 
 .info {
   display: flex;
   flex-direction: column;
-
   gap: 18px;
-
   margin-top: 40px;
 }
 
 .item {
   display: flex;
   align-items: center;
-
   gap: 14px;
-
   padding: 18px 20px;
-
-  border-radius: 14px;
-
-  background: rgba(255, 255, 255, 0.03);
-
   border: 1px solid rgba(255, 255, 255, 0.06);
-
-  color: #d4d4d8;
-
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--secondary-foreground);
   transition: 0.3s;
 }
 
 .item:hover {
   border-color: rgba(59, 130, 246, 0.2);
-
   background: rgba(59, 130, 246, 0.05);
 }
 
 .item svg {
-  color: #60a5fa;
-
   flex-shrink: 0;
+  color: var(--primary);
 }
 
 .logout {
   width: 100%;
+  height: 52px;
 
   margin-top: 40px;
-
-  height: 52px;
 }
 
 /* ================= RESPONSIVE ================= */

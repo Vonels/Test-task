@@ -3,10 +3,16 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
+import styles from "./Layout.module.css";
+
+import ThemeToggle from "./ThemeToggle";
+import MobileMenu from "./MobileMenu";
+import Container from "./Container";
+
 import { supabase } from "@/lib/supabase/client";
 import { useAuth } from "@/components/providers/AuthProvider";
+
 import { Button } from "@/components/ui/button";
-import Container from "./Container";
 
 export default function Navbar() {
   const router = useRouter();
@@ -15,40 +21,33 @@ export default function Navbar() {
 
   async function logout() {
     await supabase.auth.signOut();
-
     router.push("/");
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-black/30 backdrop-blur-xl">
+    <header className={styles.header}>
       <Container>
-        <nav className="flex h-16 items-center justify-between">
+        <nav className={styles.navbar}>
           {/* Logo */}
 
-          <Link href="/" className="flex items-center gap-2 text-xl font-bold">
-            <div className="h-3 w-3 rounded-full bg-blue-500" />
+          <Link href="/" className={styles.logo}>
+            <div className={styles.logoDot} />
             AI Email
           </Link>
 
-          {/* Navigation */}
+          {/* Desktop Navigation */}
 
-          <div className="hidden items-center gap-8 text-sm text-zinc-300 md:flex">
-            <Link href="/#features" className="transition hover:text-white">
-              Features
-            </Link>
+          <div className={styles.links}>
+            <Link href="/#features">Features</Link>
 
-            <Link href="/pricing" className="transition hover:text-white">
-              Pricing
-            </Link>
+            <Link href="/pricing">Pricing</Link>
 
-            <Link href="/#faq" className="transition hover:text-white">
-              FAQ
-            </Link>
+            <Link href="/#faq">FAQ</Link>
           </div>
 
-          {/* Actions */}
+          {/* Desktop Actions */}
 
-          <div className="flex items-center gap-3">
+          <div className={styles.actions}>
             {user ? (
               <>
                 <Button variant="ghost" asChild>
@@ -68,6 +67,16 @@ export default function Navbar() {
                 </Button>
               </>
             )}
+
+            <ThemeToggle />
+          </div>
+
+          {/* Mobile */}
+
+          <div className={styles.mobile}>
+            <ThemeToggle />
+
+            <MobileMenu />
           </div>
         </nav>
       </Container>

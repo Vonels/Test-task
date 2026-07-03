@@ -37,6 +37,7 @@ export default function EmailPreview({ email }: EmailPreviewProps) {
           size="sm"
           onClick={handleCopy}
           disabled={!email}
+          className={styles.copyButton}
         >
           {copied ? (
             <>

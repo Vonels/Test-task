@@ -6,8 +6,8 @@
 
 .glow {
   position: absolute;
-  left: 50%;
   top: -180px;
+  left: 50%;
   width: 700px;
   height: 700px;
   transform: translateX(-50%);
@@ -17,7 +17,6 @@
     rgba(37, 99, 235, 0.25) 0%,
     transparent 70%
   );
-
   filter: blur(90px);
   pointer-events: none;
 }
@@ -48,24 +47,25 @@
   border: 1px solid rgba(59, 130, 246, 0.2);
   border-radius: 999px;
   background: rgba(59, 130, 246, 0.08);
-  color: #60a5fa;
+  color: var(--primary);
   font-size: 0.875rem;
 }
 
 .title {
+  color: var(--foreground);
   font-size: clamp(3rem, 8vw, 5rem);
-  line-height: 1.05;
   font-weight: 800;
+  line-height: 1.05;
 }
 
 .title span {
-  color: #3b82f6;
+  color: var(--primary);
 }
 
 .description {
-  margin-top: 2rem;
   max-width: 560px;
-  color: #a1a1aa;
+  margin-top: 2rem;
+  color: var(--muted-foreground);
   font-size: 1.125rem;
   line-height: 1.8;
 }
@@ -74,7 +74,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-
   margin-top: 2.5rem;
 }
 
@@ -84,18 +83,16 @@
 
 .secondaryButton {
   padding-inline: 2rem;
-  color: #fff;
-  background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  background-color: #2563eb;
-  transition: all 0.3s ease;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  transition: 0.3s;
 }
 
 .secondaryButton:hover {
-  background: #2563eb;
-  border-color: #2563eb;
-  color: #fff;
-
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
   box-shadow: 0 12px 35px rgba(37, 99, 235, 0.35);
 }
 
@@ -104,28 +101,20 @@
   flex-wrap: wrap;
   gap: 1.5rem;
   margin-top: 2.5rem;
-  color: #a1a1aa;
+  color: var(--muted-foreground);
   font-size: 0.875rem;
 }
 
 .previewCard {
   position: relative;
   overflow: hidden;
-
   padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
 
-  border-radius: 24px;
-
-  border: 1px solid rgba(255, 255, 255, 0.08);
-
-  background: linear-gradient(
-    180deg,
-    rgba(24, 24, 27, 0.92),
-    rgba(16, 16, 20, 0.96)
-  );
+  background: linear-gradient(180deg, var(--secondary), var(--surface));
 
   backdrop-filter: blur(22px);
-
   box-shadow: 0 25px 70px rgba(37, 99, 235, 0.15);
 
   transition:
@@ -150,16 +139,13 @@
 
 .previewCard:hover {
   transform: translateY(-8px);
-
   border-color: rgba(59, 130, 246, 0.22);
-
   box-shadow: 0 35px 90px rgba(37, 99, 235, 0.22);
 }
 
 .previewContent {
   position: relative;
   z-index: 2;
-
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -167,21 +153,15 @@
 
 .label {
   margin-bottom: 0.65rem;
-
-  color: #71717a;
-
+  color: var(--muted-foreground);
   font-size: 0.82rem;
-
   text-transform: uppercase;
-
   letter-spacing: 0.08em;
 }
 
 .row {
   display: grid;
-
   grid-template-columns: repeat(2, 1fr);
-
   gap: 16px;
 }
 
@@ -190,11 +170,10 @@
   align-items: center;
   min-height: 52px;
   padding: 0 16px;
-  border-radius: 14px;
-  background: #1d1d22;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #e4e4e7;
-
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  color: var(--secondary-foreground);
   transition: 0.25s;
 }
 
@@ -203,33 +182,23 @@
 }
 
 .input:focus-within {
-  border-color: #2563eb;
-
+  border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
 }
 
 .generateButton {
   height: 54px;
-
-  border-radius: 14px;
-
+  border-radius: var(--radius-xl);
   font-size: 0.95rem;
-
   font-weight: 600;
 }
 
 .email {
-  padding: 22px;
-
-  border-radius: 16px;
-
-  background: #1d1d22;
-
-  border: 1px solid rgba(255, 255, 255, 0.08);
-
-  color: #d4d4d8;
-
-  line-height: 1.9;
-
   min-height: 190px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  color: var(--secondary-foreground);
+  line-height: 1.9;
 }

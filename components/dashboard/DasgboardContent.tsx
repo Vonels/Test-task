@@ -78,7 +78,7 @@ export default function DashboardContent({
       </p>
 
       <form onSubmit={handleGenerate}>
-        <div className={styles.field}>
+        <div className={styles.fieldinput}>
           <label>Topic</label>
 
           <Input
@@ -106,7 +106,6 @@ export default function DashboardContent({
 
           <div className={styles.field}>
             <label>Length</label>
-
             <select
               className={styles.select}
               value={length}
@@ -119,7 +118,7 @@ export default function DashboardContent({
           </div>
         </div>
 
-        <div className={styles.field}>
+        <div className={styles.fieldtextarea}>
           <label>Additional Instructions</label>
 
           <Textarea
@@ -139,7 +138,12 @@ export default function DashboardContent({
             {loading ? "Generating..." : "Generate Email"}
           </Button>
 
-          <Button type="button" variant="outline" onClick={clearForm}>
+          <Button
+            className={styles.clear}
+            type="button"
+            variant="outline"
+            onClick={clearForm}
+          >
             Clear
           </Button>
         </div>
